@@ -16,19 +16,19 @@ namespace MiProyectoOT.API.Controllers
         // -----------------------------
         // CÓDIGO ORIGINAL (COMENTADO)
         // -----------------------------
-        /*
-        [HttpGet(Name = "GetWeatherForecast")]
-        public IEnumerable<WeatherForecast> Get()
-        {
-            return Enumerable.Range(1, 5).Select(index => new WeatherForecast
-            {
-                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-                TemperatureC = Random.Shared.Next(-20, 55),
-                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-            })
-            .ToArray();
-        }
-        */
+
+        //[HttpGet(Name = "GetWeatherForecast")]
+        //public IEnumerable<WeatherForecast> Get()
+        //{
+        //    return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        //    {
+        //        Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+        //        TemperatureC = Random.Shared.Next(-20, 55),
+        //        Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+        //    })
+        //    .ToArray();
+        //}
+
 
         // ----------------------------------------------------
         // NUEVA VERSIÓN: admite ?days= (por defecto 5, máx. 14)
@@ -43,11 +43,16 @@ namespace MiProyectoOT.API.Controllers
                 return BadRequest("El parámetro 'days' debe estar entre 1 y 14.");
             }
 
-            var result = Enumerable.Range(1, days)
+            // var result = ...
+            // Sustituido por tipo explícito: WeatherForecast[]
+            WeatherForecast[] result = Enumerable.Range(1, days)
                 .Select(index =>
                 {
-                    var tempC = Random.Shared.Next(-20, 55);
-                    var wf = new WeatherForecast
+                    // var tempC = ...
+                    int tempC = Random.Shared.Next(-20, 55);
+
+                    // var wf = new WeatherForecast ...
+                    WeatherForecast wf = new WeatherForecast
                     {
                         Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
                         TemperatureC = tempC,
@@ -65,4 +70,5 @@ namespace MiProyectoOT.API.Controllers
             return Ok(result);
         }
     }
-}// Test OT
+}
+// Test OT
