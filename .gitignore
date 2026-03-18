@@ -1,0 +1,35 @@
+# --- Visual Studio / .NET ---
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+
+# Build outputs
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/x64/
+**/x86/
+**/out/
+
+# Paquetes y herramientas
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+.paket/
+.ionide/
+
+# Resharper / Rider / VS Code
+.idea/
+.Rider/
+.resharper*/
+.vscode/
+
+# Logs y temporales
+*.log
+*.tmp
+*.temp
